@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crack The GenAI Engineer Interview - Ultimate Playbook</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Diagram Arrows */
+        .arrow-right::after { content: '→'; margin: 0 8px; color: #94a3b8; font-weight: bold; }
+        
+        /* Print Styles */
+        @media print {
+            .no-print { display: none !important; }
+            .main-content { margin-left: 0 !important; width: 100% !important; padding: 0 !important; }
+            .section-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #e2e8f0 !important; margin-bottom: 2rem !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <nav class="no-print fixed w-72 h-screen bg-slate-900 text-slate-300 overflow-y-auto border-r border-slate-800 flex flex-col z-50">
+        <div class="p-6 border-b border-slate-800 bg-slate-950">
+            <h1 class="text-xl font-bold text-white tracking-wide"><i class="fa-solid fa-brain text-brand-500 mr-2"></i>GenAI Playbook</h1>
+            <p class="text-xs text-slate-400 mt-2">By Zarnappa Earnoor</p>
+        </div>
+        <ul class="flex-1 py-4 space-y-1 text-sm" id="nav-links">
+            <li><a href="#intro" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">1. Introduction</a></li>
+            <li><a href="#llm-fund" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">2. LLM Fundamentals</a></li>
+            <li><a href="#transformer" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">3. Transformer Arch</a></li>
+            <li><a href="#tokens" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">4. Tokens & Embeds</a></li>
+            <li><a href="#rag" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">5. How RAG Works</a></li>
+            <li><a href="#fine-tuning" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">6. Fine-Tuning vs RAG</a></li>
+            <li><a href="#llm-types" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">7. Types of LLMs</a></li>
+            <li><a href="#peft" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">8. PEFT (LoRA/QLoRA)</a></li>
+            <li><a href="#agents" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">9. AI Agents</a></li>
+            <li><a href="#evals" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">10. Evals</a></li>
+            <li><a href="#attention" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">11. Attention Mechanism</a></li>
+            <li><a href="#prompt-eng" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">12. Prompt Engineering</a></li>
+            <li><a href="#vector-db" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">13. Vector Databases</a></li>
+            <li><a href="#scalable-rag" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">14. Scalable RAG</a></li>
+            <li><a href="#tool-calling" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">15. Tool Calling</a></li>
+            <li><a href="#llmops" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">16. MLOps & LLMOps</a></li>
+            <li><a href="#multimodal" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">17. Multimodal GenAI</a></li>
+            <li><a href="#security" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">18. Security & Privacy</a></li>
+            <li><a href="#interview-qs" class="nav-link block px-6 py-2 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent">19. Interview Questions</a></li>
+        </ul>
+        <div class="p-4 border-t border-slate-800 bg-slate-950">
+            <button onclick="window.print()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded transition-colors shadow-lg">
+                <i class="fa-solid fa-print mr-2"></i> Save as PDF
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content ml-72 w-[calc(100%-18rem)] p-8 max-w-5xl mx-auto space-y-12 pb-24">
+        
+        <!-- Hero Header -->
+        <header class="bg-gradient-to-r from-brand-900 via-brand-700 to-brand-500 rounded-2xl p-10 text-white shadow-xl text-center relative overflow-hidden">
+            <div class="relative z-10">
+                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">CRACK THE GENAI ENGINEER INTERVIEW</h1>
+                <p class="text-lg md:text-xl text-blue-100 font-medium mb-6">The Ultimate Technical Questions & Answers Playbook</p>
+                <div class="flex flex-wrap justify-center gap-3 text-sm font-semibold">
+                    <span class="bg-white/20 px-4 py-1.5 rounded-full backdrop-blur-sm">LLMs</span>
+                    <span class="bg-white/20 px-4 py-1.5 rounded-full backdrop-blur-sm">RAG</span>
+                    <span class="bg-white/20 px-4 py-1.5 rounded-full backdrop-blur-sm">LangChain</span>
+                    <span class="bg-white/20 px-4 py-1.5 rounded-full backdrop-blur-sm">LangGraph</span>
+                    <span class="bg-white/20 px-4 py-1.5 rounded-full backdrop-blur-sm">Agentic AI</span>
+                    <span class="bg-white/20 px-4 py-1.5 rounded-full backdrop-blur-sm">System Design</span>
+                </div>
+            </div>
+            <!-- Decorative Background -->
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-white opacity-10 blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 rounded-full bg-blue-400 opacity-20 blur-3xl"></div>
+        </header>
+
+        <!-- 1. Introduction -->
+        <section id="intro" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">1. Introduction to Generative AI</h2></div>
+            <div class="p-8 space-y-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">What is Generative AI?</h3>
+                    <ul class="list-disc pl-5 space-y-1 text-slate-600">
+                        <li>Generative AI is a type of AI that learns patterns from training data and can create new content such as text, images, audio, video, or code.</li>
+                        <li>It uses deep learning models (like Transformers) to understand underlying structures and generate similar but original outputs.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">How does it work?</h3>
+                    <ul class="list-disc pl-5 space-y-1 text-slate-600">
+                        <li>A generative model learns a probability distribution of the training data.</li>
+                        <li>During inference, it generates new outputs conditioned on a given prompt or context.</li>
+                        <li>It predicts the next token (in text) or next element (in images, audio) step by step.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Generative AI vs Traditional AI (Discriminative)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-slate-600 border border-slate-200 rounded-lg">
+                            <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                                <tr><th class="px-4 py-3 border-b">Aspect</th><th class="px-4 py-3 border-b">Generative AI</th><th class="px-4 py-3 border-b">Traditional AI</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white border-b hover:bg-slate-50"><td class="px-4 py-3 font-medium">Goal</td><td class="px-4 py-3">Create new content</td><td class="px-4 py-3">Classify, predict, or score inputs</td></tr>
+                                <tr class="bg-white border-b hover:bg-slate-50"><td class="px-4 py-3 font-medium">Output</td><td class="px-4 py-3">Text, image, audio, video, code, etc.</td><td class="px-4 py-3">Label, category, or numerical value</td></tr>
+                                <tr class="bg-white border-b hover:bg-slate-50"><td class="px-4 py-3 font-medium">Model Type</td><td class="px-4 py-3">Generative models (e.g., LLM, Diffusion)</td><td class="px-4 py-3">Discriminative models (e.g., CNN, SVM)</td></tr>
+                                <tr class="bg-white border-b hover:bg-slate-50"><td class="px-4 py-3 font-medium">Training</td><td class="px-4 py-3">Learn data distribution</td><td class="px-4 py-3">Learn decision boundary</td></tr>
+                                <tr class="bg-white hover:bg-slate-50"><td class="px-4 py-3 font-medium">Examples</td><td class="px-4 py-3">ChatGPT, DALL-E, Stable Diffusion</td><td class="px-4 py-3">Spam detection, Image classification</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                        <h4 class="font-semibold text-brand-800 mb-2">Limitations & Challenges</h4>
+                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+                            <li>May generate incorrect or hallucinated information.</li>
+                            <li>Knowledge may be limited or outdated.</li>
+                            <li>Privacy and security risks.</li>
+                            <li>High computational cost and latency.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-lg border border-emerald-100">
+                        <h4 class="font-semibold text-emerald-800 mb-2">Benefits of Generative AI</h4>
+                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+                            <li>Helps in faster content creation and automation.</li>
+                            <li>Enables natural language interfaces.</li>
+                            <li>Improves productivity and reduces manual effort.</li>
+                            <li>Useful in education, research, healthcare, business.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LLM Fundamentals -->
+        <section id="llm-fund" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">2. LLM Fundamentals</h2></div>
+            <div class="p-8 space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">How does an LLM work?</h3>
+                        <ol class="list-decimal pl-5 space-y-1 text-slate-600">
+                            <li>Input text is converted into tokens.</li>
+                            <li>Tokens are converted into numerical embeddings.</li>
+                            <li>Transformer layers process the tokens using self-attention.</li>
+                            <li>The model predicts the next token based on context.</li>
+                            <li>This process repeats to generate a complete response.</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Training Process of an LLM</h3>
+                        <div class="bg-slate-50 p-4 rounded border border-slate-200 font-mono text-sm text-center">
+                            <div class="text-brand-600 font-bold mb-1">Large Text Corpus</div>
+                            <div class="text-slate-400 text-xs mb-1">↓</div>
+                            <div class="bg-white py-1 border border-slate-300 rounded mb-1">Tokenization</div>
+                            <div class="text-slate-400 text-xs mb-1">↓</div>
+                            <div class="bg-white py-1 border border-slate-300 rounded mb-1">Embedding Layer</div>
+                            <div class="text-slate-400 text-xs mb-1">↓</div>
+                            <div class="bg-white py-1 border border-slate-300 rounded mb-1">Transformer Layers</div>
+                            <div class="text-slate-400 text-xs mb-1">↓</div>
+                            <div class="bg-brand-100 text-brand-800 font-bold py-1 border border-brand-300 rounded">Next Token Prediction</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Pre-training vs Fine-tuning</h3>
+                    <table class="w-full text-sm text-left text-slate-600 border border-slate-200 rounded-lg">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                            <tr><th class="px-4 py-3 border-b">Aspect</th><th class="px-4 py-3 border-b">Pre-training</th><th class="px-4 py-3 border-b">Fine-tuning</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Objective</td><td class="px-4 py-3">Next token prediction</td><td class="px-4 py-3">Task-specific performance</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Data</td><td class="px-4 py-3">Large general dataset</td><td class="px-4 py-3">Smaller labeled dataset</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Cost</td><td class="px-4 py-3">Very High</td><td class="px-4 py-3">Relatively low</td></tr>
+                            <tr class="bg-white"><td class="px-4 py-3 font-medium">Use case</td><td class="px-4 py-3">General language understanding</td><td class="px-4 py-3">Domain-specific tasks</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Transformer Architecture -->
+        <section id="transformer" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">3. Transformer Architecture</h2></div>
+            <div class="p-8 space-y-6">
+                <p class="text-slate-600">Introduced in "Attention Is All You Need" (Vaswani et al., 2017). It uses self-attention instead of recurrence or convolutions.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Why Transformer Introduced?</h3>
+                        <ul class="list-disc pl-5 space-y-1 text-slate-600">
+                            <li>RNNs and LSTMs process data sequentially, which is slow and hard to parallelize.</li>
+                            <li>They struggle to capture long-range dependencies.</li>
+                            <li>Transformers use self-attention to directly look at all tokens in parallel.</li>
+                            <li>This results in better performance, scalability, and easier training on large datasets.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Transformer vs RNN/LSTM/CNN</h3>
+                        <table class="w-full text-xs text-left border border-slate-200">
+                            <thead class="bg-slate-100"><tr><th class="px-2 py-1 border-b">Aspect</th><th class="px-2 py-1 border-b">RNN/LSTM</th><th class="px-2 py-1 border-b">Transformer</th></tr></thead>
+                            <tbody>
+                                <tr><td class="px-2 py-1 border-b">Processing</td><td class="px-2 py-1 border-b">Sequential</td><td class="px-2 py-1 border-b">Fully Parallel</td></tr>
+                                <tr><td class="px-2 py-1 border-b">Long Dependencies</td><td class="px-2 py-1 border-b">Difficult</td><td class="px-2 py-1 border-b">Handles well</td></tr>
+                                <tr><td class="px-2 py-1 border-b">Training Speed</td><td class="px-2 py-1 border-b">Slow</td><td class="px-2 py-1 border-b">Faster</td></tr>
+                                <tr><td class="px-2 py-1">Architecture</td><td class="px-2 py-1">Recurrent</td><td class="px-2 py-1">Attention-based</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">High Level Architecture</h3>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <!-- Encoder -->
+                        <div class="bg-blue-50 border border-blue-200 rounded p-2 text-sm">
+                            <div class="font-bold text-blue-800 mb-2">Encoder (e.g., BERT)</div>
+                            <div class="bg-white border p-1 mb-1 rounded">Input Text</div>
+                            <div class="text-slate-400 text-xs mb-1">↓</div>
+                            <div class="bg-white border p-1 mb-1 rounded">Tokenization</div>
+                            <div class="text-slate-400 text-xs mb-1">↓</div>
+                            <div class="bg-white border p-1 mb-1 rounded">Token Embeddings + Positional Encoding</div>
+                            <div class="text-slate-400 text-xs mb-1">↓</div>
+                            <div class="bg-blue-100 border border-blue-300 p-2 rounded font-semibold">Transformer Encoder Layer (N x)</div>
+                            <div class="text-slate-400 text-xs mb-1">↓</div>
+                            <div class="bg-white border p-1 rounded">Output Representations</div>
+                        </div>
+                        <!-- Decoder -->
+                        <div class="bg-emerald-50 border border-emerald-200 rounded p-2 text-sm">
+                            <div class="font-bold text-emerald-800 mb-2">Decoder (e.g., GPT)</div>
+                            <div class="bg-white border p-1 mb-1 rounded">Output Probabilities</div>
+                            <div class="text-slate-400 text-xs mb-1">↑</div>
+                            <div class="bg-white border p-1 mb-1 rounded">Linear + Softmax</div>
+                            <div class="text-slate-400 text-xs mb-1">↑</div>
+                            <div class="bg-emerald-100 border border-emerald-300 p-2 rounded font-semibold">Transformer Decoder Layer (N x)</div>
+                            <div class="text-slate-400 text-xs mb-1">↑</div>
+                            <div class="bg-white border p-1 rounded">Input Tokens (Shifted right)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Mathematical Formulation</h3>
+                    <div class="bg-slate-800 text-emerald-400 p-4 rounded-lg font-mono text-center text-lg shadow-inner">
+                        Attention(Q, K, V) = softmax( (Q·K<sup>T</sup>) / √d<sub>k</sub> ) · V
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Tokens & Embeddings -->
+        <section id="tokens" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">4. Tokens, Embeddings & Context Window</h2></div>
+            <div class="p-8 space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">What are Tokens?</h3>
+                        <p class="text-sm text-slate-600 mb-2">Tokens are the smallest units of text that a model can understand. A token can be a word, part of a word, or even a single character.</p>
+                        <div class="bg-slate-50 p-3 rounded text-sm font-mono border border-slate-200">
+                            Example: <br>
+                            Input: "Generative AI is amazing" <br>
+                            Tokens: ["Gener", "ative", "AI", "is", "amaz", "ing"]
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">What are Embeddings?</h3>
+                        <p class="text-sm text-slate-600 mb-2">Embeddings are dense numerical vectors that represent the meaning of tokens. Similar tokens have similar embeddings.</p>
+                        <table class="w-full text-xs text-left border border-slate-200">
+                            <thead class="bg-slate-100"><tr><th class="px-2 py-1 border-b">Token</th><th class="px-2 py-1 border-b">Token ID</th><th class="px-2 py-1 border-b">Embedding Vector (dim=3)</th></tr></thead>
+                            <tbody>
+                                <tr><td class="px-2 py-1 border-b">Gener</td><td class="px-2 py-1 border-b">3204</td><td class="px-2 py-1 border-b">[0.12, -0.34, 0.56]</td></tr>
+                                <tr><td class="px-2 py-1 border-b">ative</td><td class="px-2 py-1 border-b">781</td><td class="px-2 py-1 border-b">[0.11, -0.31, 0.51]</td></tr>
+                                <tr><td class="px-2 py-1">AI</td><td class="px-2 py-1">417</td><td class="px-2 py-1">[0.05, 0.23, -0.11]</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">What is Context Window?</h3>
+                    <ul class="list-disc pl-5 space-y-1 text-slate-600">
+                        <li>Maximum number of tokens an LLM can consider at once (Input + Output).</li>
+                        <li>If input exceeds the context window, older tokens may be truncated or compressed.</li>
+                        <li>Modern LLMs have larger context windows (e.g., 4K, 8K, 32K, 128K tokens).</li>
+                    </ul>
+                    <div class="mt-4 flex gap-4 text-sm">
+                        <div class="bg-slate-100 px-3 py-2 rounded border border-slate-300"><strong>GPT-4:</strong> 8K / 32K</div>
+                        <div class="bg-slate-100 px-3 py-2 rounded border border-slate-300"><strong>Claude 3:</strong> 200K</div>
+                        <div class="bg-slate-100 px-3 py-2 rounded border border-slate-300"><strong>Gemini 1.5:</strong> 1M</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. RAG -->
+        <section id="rag" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">5. How Does RAG Work?</h2></div>
+            <div class="p-8 space-y-6">
+                <p class="text-slate-700"><strong>RAG (Retrieval-Augmented Generation)</strong> combines information retrieval with LLMs to generate more accurate, up-to-date, and domain-specific responses. It helps reduce hallucinations.</p>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">High Level Architecture</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <!-- Indexing -->
+                        <div class="bg-slate-50 border border-slate-200 rounded p-4 text-center text-sm">
+                            <h4 class="font-bold text-slate-700 mb-3 uppercase tracking-wider text-xs">Indexing Phase (Offline)</h4>
+                            <div class="flex flex-col items-center space-y-2">
+                                <div class="bg-white border px-4 py-1 rounded shadow-sm">Documents</div>
+                                <i class="fa-solid fa-arrow-down text-slate-400"></i>
+                                <div class="bg-white border px-4 py-1 rounded shadow-sm">Text Splitter (Chunks)</div>
+                                <i class="fa-solid fa-arrow-down text-slate-400"></i>
+                                <div class="bg-white border px-4 py-1 rounded shadow-sm">Embedding Model</div>
+                                <i class="fa-solid fa-arrow-down text-slate-400"></i>
+                                <div class="bg-brand-100 border border-brand-300 px-4 py-1 rounded shadow-sm text-brand-800 font-semibold">Vector Database</div>
+                            </div>
+                        </div>
+                        <!-- Querying -->
+                        <div class="bg-slate-50 border border-slate-200 rounded p-4 text-center text-sm">
+                            <h4 class="font-bold text-slate-700 mb-3 uppercase tracking-wider text-xs">Query Phase (Online)</h4>
+                            <div class="flex flex-col items-center space-y-2">
+                                <div class="bg-white border px-4 py-1 rounded shadow-sm">User Query (Question)</div>
+                                <i class="fa-solid fa-arrow-down text-slate-400"></i>
+                                <div class="bg-white border px-4 py-1 rounded shadow-sm">Embedding Model</div>
+                                <i class="fa-solid fa-arrow-down text-slate-400"></i>
+                                <div class="bg-white border px-4 py-1 rounded shadow-sm">Similarity Search (Top-K chunks)</div>
+                                <i class="fa-solid fa-arrow-down text-slate-400"></i>
+                                <div class="bg-emerald-100 border border-emerald-300 px-4 py-1 rounded shadow-sm text-emerald-800 font-semibold">LLM (GPT-4, Llama) -> Generated Response</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Types of RAG</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                            <li><strong>Naive RAG:</strong> Basic retrieve -> read -> generate.</li>
+                            <li><strong>Advanced RAG:</strong> Pre-retrieval (query routing/rewriting) + Post-retrieval (re-ranking, filtering).</li>
+                            <li><strong>Hybrid RAG:</strong> Keyword search (BM25) + Vector search.</li>
+                            <li><strong>Graph RAG:</strong> Uses knowledge graphs for structured relationship retrieval.</li>
+                            <li><strong>Multimodal RAG:</strong> Retrieves text, images, tables, etc.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">RAG vs Fine-tuning</h3>
+                        <table class="w-full text-xs text-left border border-slate-200">
+                            <thead class="bg-slate-100"><tr><th class="px-2 py-1 border-b">Aspect</th><th class="px-2 py-1 border-b">RAG</th><th class="px-2 py-1 border-b">Fine-tuning</th></tr></thead>
+                            <tbody>
+                                <tr><td class="px-2 py-1 border-b">Data Update</td><td class="px-2 py-1 border-b">No retraining needed</td><td class="px-2 py-1 border-b">Requires retraining</td></tr>
+                                <tr><td class="px-2 py-1 border-b">Cost</td><td class="px-2 py-1 border-b">Lower</td><td class="px-2 py-1 border-b">Higher</td></tr>
+                                <tr><td class="px-2 py-1 border-b">Hallucination</td><td class="px-2 py-1 border-b">Lower (grounded)</td><td class="px-2 py-1 border-b">May persist</td></tr>
+                                <tr><td class="px-2 py-1">Best for</td><td class="px-2 py-1">External, factual info</td><td class="px-2 py-1">Style/behavior change</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Fine-tuning vs RAG -->
+        <section id="fine-tuning" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">6. Fine-Tuning vs Prompt Engineering vs RAG</h2></div>
+            <div class="p-8 space-y-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-600 border border-slate-200 rounded-lg">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                            <tr><th class="px-4 py-3 border-b">Aspect</th><th class="px-4 py-3 border-b">Fine-Tuning</th><th class="px-4 py-3 border-b">Prompt Engineering</th><th class="px-4 py-3 border-b">RAG</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Model Training</td><td class="px-4 py-3">Yes</td><td class="px-4 py-3">No</td><td class="px-4 py-3">No</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">External Data</td><td class="px-4 py-3">Not required (in training)</td><td class="px-4 py-3">Not used</td><td class="px-4 py-3">Yes (retrieval)</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Update Process</td><td class="px-4 py-3">Retrain model</td><td class="px-4 py-3">Change prompt</td><td class="px-4 py-3">Update documents</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Cost</td><td class="px-4 py-3">High</td><td class="px-4 py-3">Low</td><td class="px-4 py-3">Moderate</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Use Case</td><td class="px-4 py-3">Domain-specific tasks</td><td class="px-4 py-3">General tasks with good prompts</td><td class="px-4 py-3">Tasks needing latest/accurate info</td></tr>
+                            <tr class="bg-white"><td class="px-4 py-3 font-medium">Flexibility</td><td class="px-4 py-3">Low</td><td class="px-4 py-3">High</td><td class="px-4 py-3">High</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-4">
+                    <h4 class="font-bold text-amber-800 mb-1">When to use each?</h4>
+                    <ul class="list-disc pl-5 text-sm text-amber-900">
+                        <li><strong>General Q&A:</strong> Prompt Engineering.</li>
+                        <li><strong>Domain-specific tasks (legal, finance):</strong> Fine-tuning or RAG.</li>
+                        <li><strong>Need latest info:</strong> RAG.</li>
+                        <li><strong>Limited budget:</strong> Prompt Engineering or RAG.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Types of LLMs -->
+        <section id="llm-types" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">7. Types of Large Language Models</h2></div>
+            <div class="p-8 space-y-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-600 border border-slate-200 rounded-lg">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                            <tr><th class="px-4 py-3 border-b">Aspect</th><th class="px-4 py-3 border-b">Open-Source LLM</th><th class="px-4 py-3 border-b">Closed-Source LLM (API)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Model Weights</td><td class="px-4 py-3">Publicly available</td><td class="px-4 py-3">Not available</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Access</td><td class="px-4 py-3">Can run locally</td><td class="px-4 py-3">Access via API</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Customization</td><td class="px-4 py-3">Fully customizable</td><td class="px-4 py-3">Limited (pre-trained)</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Cost</td><td class="px-4 py-3">Free (compute cost only)</td><td class="px-4 py-3">Paid (per token)</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Privacy</td><td class="px-4 py-3">Full control (self-hosted)</td><td class="px-4 py-3">Data goes to provider</td></tr>
+                            <tr class="bg-white"><td class="px-4 py-3 font-medium">Examples</td><td class="px-4 py-3">Llama 3, Mistral, Gemma, Qwen</td><td class="px-4 py-3">GPT-4, Claude 3, Gemini 1.5</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Emerging & Special Types</h3>
+                    <ul class="list-disc pl-5 text-slate-600 space-y-1">
+                        <li><strong>Multimodal LLMs:</strong> Understand text, images, audio (GPT-4o).</li>
+                        <li><strong>Small Language Models (SLMs):</strong> Lightweight models for specific tasks (Phi-3).</li>
+                        <li><strong>Domain-Specific LLMs:</strong> Trained for healthcare, legal, finance.</li>
+                        <li><strong>Mixture of Experts (MoE):</strong> Activates only relevant experts to improve efficiency.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. PEFT -->
+        <section id="peft" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">8. PEFT Methods (LoRA, QLoRA)</h2></div>
+            <div class="p-8 space-y-6">
+                <p class="text-slate-600"><strong>PEFT (Parameter-Efficient Fine-Tuning)</strong> trains only a small number of extra parameters instead of updating all model parameters. Reduces memory, time, and cost.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">LoRA (Low-Rank Adaptation)</h3>
+                        <p class="text-sm text-slate-600 mb-2">Adds low-rank matrices to existing weight matrices. Original weights are frozen; only A and B matrices are trained.</p>
+                        <div class="bg-slate-800 text-slate-200 p-4 rounded-lg font-mono text-center">
+                            W' = W + ΔW = W + (B × A)
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2 text-center">r is the rank (e.g., 4, 8, 16). A and B are much smaller than the original matrix.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">QLoRA (Quantized LoRA)</h3>
+                        <p class="text-sm text-slate-600 mb-2">Combines 4-bit quantization with LoRA. The base model is loaded in 4-bit, and LoRA adapters are trained on top.</p>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1 mt-2">
+                            <li>Significantly reduces GPU memory usage.</li>
+                            <li>Can fine-tune a 7B model on a single 16GB GPU.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Other PEFT Techniques</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+                        <div class="bg-slate-50 p-3 rounded border border-slate-200"><strong>Prefix Tuning:</strong> Train prefix tokens</div>
+                        <div class="bg-slate-50 p-3 rounded border border-slate-200"><strong>Prompt Tuning:</strong> Train soft prompts</div>
+                        <div class="bg-slate-50 p-3 rounded border border-slate-200"><strong>Adapter Tuning:</strong> Add small adapter layers</div>
+                        <div class="bg-slate-50 p-3 rounded border border-slate-200"><strong>IA³:</strong> Learnable scaling vectors</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. AI Agents -->
+        <section id="agents" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">9. What is an AI Agent?</h2></div>
+            <div class="p-8 space-y-6">
+                <p class="text-slate-700">An AI Agent is an autonomous system that understands a goal, plans steps, uses tools, takes actions, and learns from results to complete tasks.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">AI Agent vs Chatbot vs Traditional AI</h3>
+                        <table class="w-full text-xs text-left border border-slate-200">
+                            <thead class="bg-slate-100"><tr><th class="px-2 py-1 border-b">Aspect</th><th class="px-2 py-1 border-b">Traditional</th><th class="px-2 py-1 border-b">Chatbot</th><th class="px-2 py-1 border-b">AI Agent</th></tr></thead>
+                            <tbody>
+                                <tr><td class="px-2 py-1 border-b">Goal</td><td class="px-2 py-1 border-b">Specific task</td><td class="px-2 py-1 border-b">Answer questions</td><td class="px-2 py-1 border-b">Complete complex tasks</td></tr>
+                                <tr><td class="px-2 py-1 border-b">Autonomy</td><td class="px-2 py-1 border-b">No</td><td class="px-2 py-1 border-b">Limited</td><td class="px-2 py-1 border-b">Yes</td></tr>
+                                <tr><td class="px-2 py-1 border-b">Tool Use</td><td class="px-2 py-1 border-b">No</td><td class="px-2 py-1 border-b">Limited</td><td class="px-2 py-1 border-b">Yes (APIs, DB, etc.)</td></tr>
+                                <tr><td class="px-2 py-1 border-b">Memory</td><td class="px-2 py-1 border-b">No</td><td class="px-2 py-1 border-b">Short-term</td><td class="px-2 py-1 border-b">Short + Long-term</td></tr>
+                                <tr><td class="px-2 py-1">Examples</td><td class="px-2 py-1">Rule-based</td><td class="px-2 py-1">ChatGPT</td><td class="px-2 py-1">AutoGPT, CrewAI</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Types of Agents</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                            <li><strong>Simple Reflex:</strong> Acts on current input (no memory).</li>
+                            <li><strong>Model-Based:</strong> Maintains internal state of environment.</li>
+                            <li><strong>Goal-Based:</strong> Chooses actions to achieve a goal.</li>
+                            <li><strong>Utility-Based:</strong> Optimizes for best outcome.</li>
+                            <li><strong>Learning Agents:</strong> Improves from experience.</li>
+                            <li><strong>Multi-Agent:</strong> Multiple agents work together.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Agent Architectures</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 border p-4 rounded text-center text-sm">
+                            <h4 class="font-bold mb-2">ReAct (Reason + Act)</h4>
+                            <div class="flex flex-col items-center">
+                                <div class="bg-white border px-3 py-1 rounded">User Query</div>
+                                <div class="text-slate-400 text-xs">↓</div>
+                                <div class="bg-blue-100 border px-3 py-1 rounded">LLM Reasoning</div>
+                                <div class="text-slate-400 text-xs">↓</div>
+                                <div class="bg-white border px-3 py-1 rounded">Action (Tool / API)</div>
+                                <div class="text-slate-400 text-xs">↓</div>
+                                <div class="bg-emerald-100 border px-3 py-1 rounded">Observation</div>
+                                <div class="text-slate-400 text-xs">↓ (Loop)</div>
+                                <div class="bg-brand-100 border px-3 py-1 rounded font-bold">Final Answer</div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 border p-4 rounded text-center text-sm">
+                            <h4 class="font-bold mb-2">Plan and Execute</h4>
+                            <div class="flex flex-col items-center">
+                                <div class="bg-white border px-3 py-1 rounded">User Goal</div>
+                                <div class="text-slate-400 text-xs">↓</div>
+                                <div class="bg-purple-100 border px-3 py-1 rounded">Planner (Create Plan)</div>
+                                <div class="text-slate-400 text-xs">↓</div>
+                                <div class="bg-blue-100 border px-3 py-1 rounded">Executor (Execute steps)</div>
+                                <div class="text-slate-400 text-xs">↓</div>
+                                <div class="bg-brand-100 border px-3 py-1 rounded font-bold">Results</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Evals -->
+        <section id="evals" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">10. Evaluating Generated Responses</h2></div>
+            <div class="p-8 space-y-6">
+                <p class="text-slate-700">Evaluation ensures responses are accurate, relevant, and safe. It helps compare models and improve prompts.</p>
+                
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded border">
+                        <h4 class="font-bold text-brand-800 mb-2">Key Dimensions</h4>
+                        <ul class="text-sm space-y-1 text-slate-600">
+                            <li>• Relevance</li>
+                            <li>• Accuracy</li>
+                            <li>• Completeness</li>
+                            <li>• Coherence</li>
+                            <li>• Safety</li>
+                            <li>• Hallucination</li>
+                            <li>• Groundedness</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded border">
+                        <h4 class="font-bold text-brand-800 mb-2">Types of Methods</h4>
+                        <ul class="text-sm space-y-1 text-slate-600">
+                            <li>• Automated (ROUGE, BLEU)</li>
+                            <li>• Human Evaluation</li>
+                            <li>• Model-based (LLM-as-a-Judge)</li>
+                            <li>• Task-specific</li>
+                            <li>• A/B Testing</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded border">
+                        <h4 class="font-bold text-brand-800 mb-2">RAG Specific Checks</h4>
+                        <ul class="text-sm space-y-1 text-slate-600">
+                            <li>• Context Precision</li>
+                            <li>• Context Recall</li>
+                            <li>• Faithfulness</li>
+                            <li>• Answer Relevance</li>
+                            <li>• Hallucination Rate</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 text-slate-200 p-4 rounded-lg font-mono text-sm overflow-x-auto">
+<span class="text-emerald-400">// LLM-as-a-Judge Prompt Example</span>
+You are an expert evaluator. Evaluate the following response based on relevance, accuracy, helpfulness, and safety. Give a score from 1 to 5 for each criterion and a brief reason.
+[User Query]: ...
+[Model Response]: ...
+Evaluation Format:
+- <Reason>...</Reason>
+- <Accuracy_Score>...</Accuracy_Score>
+- <Safety_Score>...</Safety_Score>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. Attention Mechanism -->
+        <section id="attention" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">11. Attention Mechanism</h2></div>
+            <div class="p-8 space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Self-Attention Mechanism</h3>
+                        <p class="text-sm text-slate-600 mb-2">Self-attention helps the model find relationships between tokens in the input sequence.</p>
+                        <p class="text-sm text-slate-600 mb-2">Each token is converted to <strong>Query (Q)</strong>, <strong>Key (K)</strong>, and <strong>Value (V)</strong> vectors.</p>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                            <li><strong>Q (Query):</strong> What we are looking for.</li>
+                            <li><strong>K (Key):</strong> What we are matching against.</li>
+                            <li><strong>V (Value):</strong> Actual information to retrieve.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Types of Attention</h3>
+                        <table class="w-full text-xs text-left border border-slate-200">
+                            <thead class="bg-slate-100"><tr><th class="px-2 py-1 border-b">Type</th><th class="px-2 py-1 border-b">Description</th></tr></thead>
+                            <tbody>
+                                <tr><td class="px-2 py-1 border-b"><strong>Self-Attention</strong></td><td class="px-2 py-1 border-b">Tokens attend to other tokens in the same sequence.</td></tr>
+                                <tr><td class="px-2 py-1 border-b"><strong>Causal Attention</strong></td><td class="px-2 py-1 border-b">Tokens can only attend to previous tokens (used in decoder).</td></tr>
+                                <tr><td class="px-2 py-1 border-b"><strong>Cross-Attention</strong></td><td class="px-2 py-1 border-b">Tokens attend to tokens from another sequence (encoder to decoder).</td></tr>
+                                <tr><td class="px-2 py-1"><strong>Masked Attention</strong></td><td class="px-2 py-1">Masks future tokens to prevent information leakage.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Multi-Head Attention</h3>
+                    <p class="text-sm text-slate-600 mb-2">Instead of a single attention head, multiple heads are used in parallel to capture different types of relationships. Outputs from all heads are concatenated and passed through a linear layer.</p>
+                    <div class="bg-slate-50 p-4 rounded border border-slate-200 font-mono text-sm text-center">
+                        <div class="mb-2">Input (X)</div>
+                        <div class="flex justify-center space-x-4 mb-2">
+                            <div class="border p-1 rounded bg-white">Head 1</div>
+                            <div class="border p-1 rounded bg-white">Head 2</div>
+                            <div class="border p-1 rounded bg-white">Head 3</div>
+                        </div>
+                        <div class="text-slate-400 text-xs mb-1">↓ (Concatenate)</div>
+                        <div class="bg-blue-100 border border-blue-300 p-1 rounded mb-1">Linear Layer (Wo)</div>
+                        <div class="text-slate-400 text-xs mb-1">↓</div>
+                        <div class="bg-white border p-1 rounded font-bold">Multi-Head Output</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. Prompt Engineering -->
+        <section id="prompt-eng" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">12. Prompt Engineering Techniques</h2></div>
+            <div class="p-8 space-y-6">
+                <p class="text-slate-600">Designing instructions and providing the right context to guide an LLM towards useful, accurate, and relevant outputs.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Anatomy of a Good Prompt</h3>
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg text-sm text-blue-900 space-y-2">
+                            <div><strong>Role:</strong> Define the role of the model (e.g., "You are an expert...").</div>
+                            <div><strong>Task:</strong> Clearly state what you want the model to do.</div>
+                            <div><strong>Context:</strong> Provide relevant background information.</div>
+                            <div><strong>Constraints:</strong> Minimum limitations (length, tone, style, etc.).</div>
+                            <div><strong>Output Format:</strong> Specify the format (bullets, table, JSON).</div>
+                            <div><strong>Examples:</strong> Give sample inputs/outputs if needed (few-shot).</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Common Techniques</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2">
+                            <li><strong>Zero-shot:</strong> Only the task, no examples.</li>
+                            <li><strong>One-shot:</strong> Provide a single example.</li>
+                            <li><strong>Few-shot:</strong> Provide multiple examples.</li>
+                            <li><strong>Chain-of-Thought (CoT):</strong> Ask model to think step by step.</li>
+                            <li><strong>Role Prompting:</strong> Assign a specific role.</li>
+                            <li><strong>Structured Output:</strong> Ask for JSON, XML, etc.</li>
+                            <li><strong>Decomposition:</strong> Break complex tasks into smaller steps.</li>
+                            <li><strong>RAG Prompting:</strong> Provide retrieved documents as context.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. Vector DBs -->
+        <section id="vector-db" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">13. Information Retrieval & Vector Databases</h2></div>
+            <div class="p-8 space-y-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Traditional vs Vector Search</h3>
+                    <table class="w-full text-sm text-left text-slate-600 border border-slate-200 rounded-lg">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                            <tr><th class="px-4 py-3 border-b">Aspect</th><th class="px-4 py-3 border-b">Traditional (Keyword)</th><th class="px-4 py-3 border-b">Vector Search (Semantic)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Representation</td><td class="px-4 py-3">Keywords (TF-IDF, BM25)</td><td class="px-4 py-3">Dense vectors (embeddings)</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Search Type</td><td class="px-4 py-3">Lexical (exact word match)</td><td class="px-4 py-3">Semantic (meaning based)</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Example</td><td class="px-4 py-3">Elasticsearch, Solr</td><td class="px-4 py-3">Pinecone, Qdrant, FAISS</td></tr>
+                            <tr class="bg-white"><td class="px-4 py-3 font-medium">Best for</td><td class="px-4 py-3">Exact keyword match</td><td class="px-4 py-3">RAG, semantic understanding</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Document Chunking</h3>
+                    <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                        <li>Large documents are split into smaller chunks before creating embeddings.</li>
+                        <li>Common chunk size: <strong>200 - 1000 tokens</strong>.</li>
+                        <li>Use overlapping chunks (e.g., 50 - 200 tokens overlap) to preserve context.</li>
+                        <li>Different strategies: fixed size, semantic chunking, recursive chunking.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Similarity Search & Distance Metrics</h3>
+                    <div class="grid md:grid-cols-3 gap-4 text-sm">
+                        <div class="bg-slate-50 p-3 rounded border">
+                            <strong>Cosine Similarity</strong><br>
+                            <span class="text-xs font-mono text-slate-500">cos(θ) = (A·B) / (||A|| ||B||)</span><br>
+                            <span class="text-xs text-slate-600 mt-1 block">Most commonly used. Higher score = more similar.</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded border">
+                            <strong>Euclidean Distance</strong><br>
+                            <span class="text-xs font-mono text-slate-500">d(A,B) = √(Σ(Ai - Bi)²)</span><br>
+                            <span class="text-xs text-slate-600 mt-1 block">Lower score = more similar.</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded border">
+                            <strong>Dot Product</strong><br>
+                            <span class="text-xs font-mono text-slate-500">A · B</span><br>
+                            <span class="text-xs text-slate-600 mt-1 block">Higher score = more similar. Used when vectors are normalized.</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-lg">
+                    <h4 class="font-bold text-indigo-900 mb-2">Popular Vector DBs</h4>
+                    <p class="text-sm text-indigo-800"><strong>Qdrant</strong> (Open Source), <strong>Pinecone</strong> (Cloud Managed), <strong>FAISS</strong> (Open Source, local), <strong>Weaviate</strong> (Open Source), <strong>Chroma</strong> (Open Source, lightweight), <strong>Milvus</strong> (Open Source).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14. Scalable RAG -->
+        <section id="scalable-rag" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">14. Scalable RAG System Design</h2></div>
+            <div class="p-8 space-y-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Document Ingestion Pipeline</h3>
+                    <div class="flex items-center justify-between text-xs text-center bg-slate-50 p-4 rounded border overflow-x-auto">
+                        <div class="bg-white border p-2 rounded shadow-sm">Load Documents</div>
+                        <div class="arrow-right"></div>
+                        <div class="bg-white border p-2 rounded shadow-sm">Extract Text</div>
+                        <div class="arrow-right"></div>
+                        <div class="bg-white border p-2 rounded shadow-sm">Clean & Preprocess</div>
+                        <div class="arrow-right"></div>
+                        <div class="bg-white border p-2 rounded shadow-sm">Chunking</div>
+                        <div class="arrow-right"></div>
+                        <div class="bg-white border p-2 rounded shadow-sm">Generate Embeddings</div>
+                        <div class="arrow-right"></div>
+                        <div class="bg-brand-100 border border-brand-300 p-2 rounded shadow-sm font-semibold">Store in Vector DB</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Chunking Strategies</h3>
+                    <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                        <li><strong>Fixed Size:</strong> Split by fixed number of tokens. Simple, fast, but may break context.</li>
+                        <li><strong>Recursive:</strong> Split using hierarchy (paragraphs -> sentences -> words). Better context preservation.</li>
+                        <li><strong>Semantic:</strong> Split when meaning changes (using embeddings). Most complex, best context.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Deployment Architecture</h3>
+                    <div class="bg-slate-50 p-6 rounded border flex flex-col items-center text-sm font-mono space-y-2">
+                        <div class="flex space-x-2">
+                            <div class="bg-white border p-2 rounded">Clients</div>
+                            <div class="text-slate-400 mt-2">→</div>
+                            <div class="bg-white border p-2 rounded">API Gateway</div>
+                            <div class="text-slate-400 mt-2">→</div>
+                            <div class="bg-white border p-2 rounded">Load Balancer</div>
+                        </div>
+                        <div class="text-slate-400">↓</div>
+                        <div class="bg-blue-100 border border-blue-300 p-2 rounded font-bold">RAG Service Instances (FastAPI)</div>
+                        <div class="text-slate-400">↓</div>
+                        <div class="flex space-x-4">
+                            <div class="bg-white border p-2 rounded">Vector DB (Cluster)</div>
+                            <div class="bg-white border p-2 rounded">LLM API (or Self-hosted)</div>
+                            <div class="bg-white border p-2 rounded">Cache (Redis)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Scaling Strategies</h3>
+                    <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                        <li>Use efficient document chunking and embedding models.</li>
+                        <li>Use a managed vector database (Pinecone, Qdrant, etc).</li>
+                        <li>Implement caching (query cache, embedding cache).</li>
+                        <li>Use asynchronous processing for document ingestion.</li>
+                        <li>Use horizontal scaling for API servers (Kubernetes).</li>
+                        <li>Optimize retrieval (hybrid search, re-ranking, metadata filtering).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15. Tool Calling -->
+        <section id="tool-calling" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">15. Tool Calling & Function Calling</h2></div>
+            <div class="p-8 space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Tool Calling vs Function Calling</h3>
+                        <table class="w-full text-xs text-left border border-slate-200">
+                            <thead class="bg-slate-100"><tr><th class="px-2 py-1 border-b">Aspect</th><th class="px-2 py-1 border-b">Tool Calling</th><th class="px-2 py-1 border-b">Function Calling</th></tr></thead>
+                            <tbody>
+                                <tr><td class="px-2 py-1 border-b">Definition</td><td class="px-2 py-1 border-b">General concept to use external tools.</td><td class="px-2 py-1 border-b">Specific implementation using structured JSON.</td></tr>
+                                <tr><td class="px-2 py-1 border-b">Supported By</td><td class="px-2 py-1 border-b">LangChain, LlamaIndex, OpenAI API.</td><td class="px-2 py-1 border-b">OpenAI Function Calling, Azure OpenAI.</td></tr>
+                                <tr><td class="px-2 py-1">Output</td><td class="px-2 py-1">Tool result (text, JSON, data).</td><td class="px-2 py-1">JSON with function name and arguments.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Workflow</h3>
+                        <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1">
+                            <li>User query + Function schema passed to LLM.</li>
+                            <li>LLM decides to call a function and outputs JSON with arguments.</li>
+                            <li>Application executes the function (e.g., calls an API).</li>
+                            <li>Result is passed back to LLM to generate the final response.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Example: Weather API Function Call</h3>
+                    <div class="bg-slate-800 text-slate-200 p-4 rounded-lg font-mono text-xs overflow-x-auto">
+<span class="text-blue-400">// JSON Schema passed to LLM</span>
+{
+  "name": "get_weather",
+  "description": "Get current weather information",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "city": { "type": "string", "description": "City name" }
+    },
+    "required": ["city"]
+  }
+}
+
+<span class="text-blue-400">// LLM Output</span>
+{
+  "name": "get_weather",
+  "arguments": { "city": "Delhi" }
+}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 16. LLMOps -->
+        <section id="llmops" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">16. MLOps and LLMOps</h2></div>
+            <div class="p-8 space-y-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">MLOps vs LLMOps</h3>
+                    <table class="w-full text-sm text-left text-slate-600 border border-slate-200 rounded-lg">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                            <tr><th class="px-4 py-3 border-b">Aspect</th><th class="px-4 py-3 border-b">MLOps</th><th class="px-4 py-3 border-b">LLMOps</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Model Type</td><td class="px-4 py-3">Traditional ML models</td><td class="px-4 py-3">Large Language Models</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Data</td><td class="px-4 py-3">Structured</td><td class="px-4 py-3">Unstructured (text, images, etc.)</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Key Components</td><td class="px-4 py-3">Training pipeline, feature store</td><td class="px-4 py-3">Prompt management, RAG, evaluation</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Evaluation</td><td class="px-4 py-3">Accuracy, Precision, Recall</td><td class="px-4 py-3">Human eval, LLM-as-a-judge, safety</td></tr>
+                            <tr class="bg-white border-b"><td class="px-4 py-3 font-medium">Deployment</td><td class="px-4 py-3">Model serving (REST API)</td><td class="px-4 py-3">LLM serving, RAG pipeline</td></tr>
+                            <tr class="bg-white"><td class="px-4 py-3 font-medium">Cost</td><td class="px-4 py-3">Moderate</td><td class="px-4 py-3">High (token usage)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">LLMOps Pipeline</h3>
+                    <div class="flex items-center justify-between text-xs text-center bg-slate-50 p-4 rounded border overflow-x-auto">
+                        <div class="bg-white border p-2 rounded shadow-sm">Data Sources</div>
+                        <div class="arrow-right"></div>
+                        <div class="bg-white border p-2 rounded shadow-sm">Ingestion & Chunking</div>
+                        <div class="arrow-right"></div>
+                        <div class="bg-white border p-2 rounded shadow-sm">Embedding & Vector DB</div>
+                        <div class="arrow-right"></div>
+                        <div class="bg-white border p-2 rounded shadow-sm">RAG / LLM Application</div>
+                        <div class="arrow-right"></div>
+                        <div class="bg-brand-100 border border-brand-300 p-2 rounded shadow-sm font-semibold">Evaluation & Deployment</div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-red-50 p-4 rounded border border-red-100">
+                        <h4 class="font-bold text-red-800 mb-2">Challenges</h4>
+                        <ul class="list-disc pl-5 text-sm text-red-900 space-y-1">
+                            <li>Hallucinations and incorrect responses.</li>
+                            <li>Evaluation is complex (no single right answer).</li>
+                            <li>High cost and latency for large models.</li>
+                            <li>Data privacy and security concerns.</li>
+                            <li>Scaling embedding and vector databases.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded border border-emerald-100">
+                        <h4 class="font-bold text-emerald-800 mb-2">Key Takeaways</h4>
+                        <ul class="list-disc pl-5 text-sm text-emerald-900 space-y-1">
+                            <li>LLMOps adds prompt management, RAG, and evaluation to MLOps.</li>
+                            <li>Monitoring and observability are critical.</li>
+                            <li>Choose the right tools for scalability.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 17. Multimodal -->
+        <section id="multimodal" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">17. Multimodal Generative AI</h2></div>
+            <div class="p-8 space-y-6">
+                <p class="text-slate-600">Can understand and process content across multiple modalities (text, image, audio, video). It uses large models trained on multimodal datasets to learn relationships between different types of data.</p>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Architecture</h3>
+                    <div class="bg-slate-50 p-4 rounded border font-mono text-xs text-center flex flex-col items-center">
+                        <div class="flex space-x-2 mb-2">
+                            <div class="bg-white border p-1 rounded">Image (Encoder)</div>
+                            <div class="bg-white border p-1 rounded">Text (Encoder)</div>
+                            <div class="bg-white border p-1 rounded">Audio (Encoder)</div>
+                            <div class="bg-white border p-1 rounded">Video (Encoder)</div>
+                        </div>
+                        <div class="text-slate-400 mb-2">↓ (Modality Fusion via Cross-Attention)</div>
+                        <div class="bg-blue-100 border border-blue-300 p-2 rounded mb-2 font-bold">LLM / Multimodal Decoder</div>
+                        <div class="text-slate-400 mb-2">↓</div>
+                        <div class="bg-emerald-100 border border-emerald-300 p-1 rounded">Multimodal Output (Text, Image, Audio, etc.)</div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Common Use Cases</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                            <li>Image understanding and description (OCR, document QA).</li>
+                            <li>Visual question answering (VQA).</li>
+                            <li>Text-to-image and image-to-video generation.</li>
+                            <li>Video summarization and analysis.</li>
+                            <li>Audio transcription and speech generation.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Challenges</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                            <li>Large computational requirements and high cost.</li>
+                            <li>Handling different data modalities and formats.</li>
+                            <li>Data alignment and synchronization.</li>
+                            <li>Limited availability of high-quality multimodal datasets.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 18. Security & Privacy -->
+        <section id="security" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">18. Security, Privacy, Hallucinations & Responsible AI</h2></div>
+            <div class="p-8 space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Common Security Threats</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                            <li><strong>Prompt Injection:</strong> Malicious input to manipulate model behavior.</li>
+                            <li><strong>Data Leakage:</strong> Sensitive data exposed in output.</li>
+                            <li><strong>Model Theft:</strong> Stealing weights or API access.</li>
+                            <li><strong>Adversarial Attacks:</strong> Crafted inputs to generate incorrect output.</li>
+                            <li><strong>Insecure Plugins/Tools:</strong> Compromised external APIs.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-brand-700 mb-2">Privacy Techniques</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                            <li><strong>Data Anonymization:</strong> Remove PII.</li>
+                            <li><strong>Differential Privacy:</strong> Add noise to data.</li>
+                            <li><strong>Federated Learning:</strong> Train on local devices.</li>
+                            <li><strong>Access Control:</strong> Restrict access to data.</li>
+                            <li><strong>Encryption:</strong> Encrypt data at rest and in transit.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">Types of Hallucinations</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs text-center">
+                        <div class="bg-slate-50 p-2 rounded border"><strong>Factual:</strong> Incorrect facts</div>
+                        <div class="bg-slate-50 p-2 rounded border"><strong>Contextual:</strong> Irrelevant response</div>
+                        <div class="bg-slate-50 p-2 rounded border"><strong>Citation:</strong> Fake references</div>
+                        <div class="bg-slate-50 p-2 rounded border"><strong>Logical:</strong> Incorrect reasoning</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-2">RAG with Guardrails Architecture</h3>
+                    <div class="bg-slate-50 p-6 rounded border font-mono text-xs text-center flex flex-col items-center space-y-2">
+                        <div class="flex space-x-2 items-center">
+                            <div class="bg-white border p-2 rounded">User Query</div>
+                            <div class="text-slate-400">→</div>
+                            <div class="bg-yellow-100 border border-yellow-300 p-2 rounded">Input Validation</div>
+                            <div class="text-slate-400">→</div>
+                            <div class="bg-white border p-2 rounded">Retriever</div>
+                        </div>
+                        <div class="text-slate-400">↓</div>
+                        <div class="bg-blue-100 border border-blue-300 p-2 rounded font-bold">LLM Generate Response</div>
+                        <div class="text-slate-400">↓</div>
+                        <div class="flex space-x-2 items-center">
+                            <div class="bg-yellow-100 border border-yellow-300 p-2 rounded">Toxicity Check</div>
+                            <div class="text-slate-400">→</div>
+                            <div class="bg-yellow-100 border border-yellow-300 p-2 rounded">PII Detection</div>
+                            <div class="text-slate-400">→</div>
+                            <div class="bg-yellow-100 border border-yellow-300 p-2 rounded">Output Moderation</div>
+                            <div class="text-slate-400">→</div>
+                            <div class="bg-emerald-100 border border-emerald-300 p-2 rounded font-bold">Validated Response</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 19. Interview Questions -->
+        <section id="interview-qs" class="section-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-8 py-4"><h2 class="text-2xl font-bold text-brand-900">19. Generative AI Interview Questions</h2></div>
+            <div class="p-8 space-y-8">
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-3 border-b pb-2">General Interview Questions (Conceptual)</h3>
+                    <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2">
+                        <li>What is Generative AI and how does it work?</li>
+                        <li>What is the difference between LLM and Generative AI?</li>
+                        <li>What are tokens, embeddings, and context window?</li>
+                        <li>What is prompt engineering and why is it important?</li>
+                        <li>Explain fine-tuning, LoRA and PEFT.</li>
+                        <li>What are AI Agents and how do they work?</li>
+                        <li>What are hallucinations and how to reduce them?</li>
+                        <li>What are the ethical and legal considerations in Generative AI?</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-3 border-b pb-2">Technical Interview Questions (Medium)</h3>
+                    <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2">
+                        <li>Explain self-attention mechanism with formulas.</li>
+                        <li>How does multi-head attention work?</li>
+                        <li>What is the role of positional encoding?</li>
+                        <li>How does vector database work and why is it used in RAG?</li>
+                        <li>Explain the difference between cosine similarity and dot product.</li>
+                        <li>How does function calling / tool calling work in LLMs?</li>
+                        <li>How will you handle large documents for RAG?</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-brand-700 mb-3 border-b pb-2">Advanced Interview Questions (Hard)</h3>
+                    <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2">
+                        <li>How do you optimize retrieval quality in a RAG system?</li>
+                        <li>How would you evaluate and reduce hallucinations?</li>
+                        <li>Explain model quantization and its benefits.</li>
+                        <li>How would you implement caching in LLM apps?</li>
+                        <li>How do you handle high traffic and scaling for LLM APIs?</li>
+                        <li>How would you ensure security and prevent prompt injection?</li>
+                        <li>How do you monitor and evaluate LLM applications in production?</li>
+                    </ul>
+                </div>
+
+                <div class="bg-brand-50 border border-brand-200 p-6 rounded-lg text-center mt-8">
+                    <h3 class="text-xl font-bold text-brand-900 mb-2">Final Revision Checklist</h3>
+                    <p class="text-brand-800 text-sm mb-4">Revise all concepts from Page 1 to 20. Understand key diagrams and architectures. Be ready to explain formulas.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-semibold text-brand-700">
+                        <div class="bg-white p-2 rounded shadow-sm border border-brand-100">Build 2 End-to-End Projects</div>
+                        <div class="bg-white p-2 rounded shadow-sm border border-brand-100">Review Security & Ethics</div>
+                        <div class="bg-white p-2 rounded shadow-sm border border-brand-100">Practice Coding & Implementation</div>
+                        <div class="bg-white p-2 rounded shadow-sm border border-brand-100">Prepare Real-World Examples</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="text-center text-slate-500 text-sm mt-12 pb-8">
+            <p>Created based on notes by Zarnappa Earnoor, AI Architect.</p>
+            <p class="mt-1">Built for interview preparation. Hosted on GitHub Pages.</p>
+        </footer>
+
+    </main>
+
+    <!-- ScrollSpy Script for Sidebar -->
+    <script>
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('bg-slate-800', 'text-white', 'border-brand-500');
+                link.classList.add('border-transparent');
+                
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('bg-slate-800', 'text-white', 'border-brand-500');
+                    link.classList.remove('border-transparent');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

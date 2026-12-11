@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crack The GenAI Engineer Interview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --bg: #f8fafc;
+            --sidebar-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --code-bg: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 300px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            padding: 2rem 1rem;
+        }
+
+        .sidebar h2 {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: block;
+            padding: 0.4rem 0.5rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .sidebar a:hover {
+            background-color: #eff6ff;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            margin-left: 300px;
+            padding: 3rem;
+            width: calc(100% - 300px);
+            max-width: 1000px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h3 {
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .hero ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero ul li {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            scroll-margin-top: 2rem;
+        }
+
+        h2.section-title {
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: var(--primary);
+            margin: 1.5rem 0 0.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        p, ul, ol {
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        ul, ol {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Code & Formulas */
+        code {
+            font-family: 'Fira Code', monospace;
+            background-color: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #d946ef; /* A subtle pink for inline code */
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        /* Highlight Boxes */
+        .callout {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Diagram text */
+        .diagram {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            text-align: center;
+            margin: 1rem 0;
+            white-space: pre-wrap;
+            color: #475569;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; width: 100%; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <h2>GenAI Syllabus</h2>
+        <ul>
+            <li><a href="#intro">1. Intro to Generative AI</a></li>
+            <li><a href="#llm-fund">2. LLM Fundamentals</a></li>
+            <li><a href="#transformer">3. Transformer Architecture</a></li>
+            <li><a href="#tokens">4. Tokens, Embeds & Context</a></li>
+            <li><a href="#rag">5. How Does RAG Work?</a></li>
+            <li><a href="#fine-tuning">6. Fine-tuning vs Prompting vs RAG</a></li>
+            <li><a href="#llm-types">7. Types of LLMs</a></li>
+            <li><a href="#peft">8. PEFT Methods (LoRA)</a></li>
+            <li><a href="#agents">9. AI Agents</a></li>
+            <li><a href="#evals">10. Evaluating Responses</a></li>
+            <li><a href="#attention">11. Attention Mechanisms</a></li>
+            <li><a href="#prompt-eng">12. Prompt Engineering</a></li>
+            <li><a href="#vector-db">13. Vector Databases</a></li>
+            <li><a href="#scalable-rag">14. Scalable RAG Design</a></li>
+            <li><a href="#tool-calling">15. Tool & Function Calling</a></li>
+            <li><a href="#llmops">16. MLOps vs LLMOps</a></li>
+            <li><a href="#multimodal">17. Multimodal GenAI</a></li>
+            <li><a href="#security">18. Security & Guardrails</a></li>
+            <li><a href="#interview-qs">19. Interview Q&A + Final Prep</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Crack The GenAI Engineer Interview</h1>
+            <h3>The Ultimate Technical Questions & Answers Playbook</h3>
+            <ul>
+                <li>LLMs</li>
+                <li>RAG</li>
+                <li>LangChain</li>
+                <li>LangGraph</li>
+                <li>Agentic AI</li>
+                <li>System Design</li>
+            </ul>
+            <p><strong>By Zarnappa Earnoor, AI Architect</strong></p>
+        </div>
+
+        <!-- 1. Introduction -->
+        <section id="intro" class="section-card">
+            <h2 class="section-title">1. Introduction to Generative AI</h2>
+            <h3>What is Generative AI?</h3>
+            <p>Generative AI is a type of AI that learns patterns from training data and can create new content such as text, images, audio, video, or code. It uses deep learning models to understand underlying structures and generate original outputs.</p>
+            
+            <h3>How does it work?</h3>
+            <ul>
+                <li>A generative model learns a probability distribution of the training data.</li>
+                <li>During inference, it generates new outputs conditioned on a given prompt or context.</li>
+                <li>It predicts the next token (text) or pixel step by step.</li>
+            </ul>
+
+            <h3>Generative AI vs Traditional AI</h3>
+            <table>
+                <tr><th>Aspect</th><th>Generative AI</th><th>Traditional AI (Discriminative)</th></tr>
+                <tr><td>Goal</td><td>Create new content</td><td>Classify, predict, or score</td></tr>
+                <tr><td>Output</td><td>Text, image, audio, video, code</td><td>Label, category, or numerical value</td></tr>
+                <tr><td>Model Type</td><td>Generative models (LLM, Diffusion)</td><td>Discriminative models (CNN, SVM)</td></tr>
+                <tr><td>Training</td><td>Learn data distribution</td><td>Learn decision boundary</td></tr>
+                <tr><td>Examples</td><td>ChatGPT, DALL-E</td><td>Spam detection, Image classification</td></tr>
+            </table>
+
+            <h3>Limitations & Challenges</h3>
+            <ul>
+                <li>May generate incorrect or hallucinated information.</li>
+                <li>Knowledge may be limited or outdated.</li>
+                <li>Privacy and security risks (sensitive data leakage).</li>
+                <li>High computational cost and latency.</li>
+            </ul>
+        </section>
+
+        <!-- 2. LLM Fundamentals -->
+        <section id="llm-fund" class="section-card">
+            <h2 class="section-title">2. LLM Fundamentals</h2>
+            <h3>How does an LLM work?</h3>
+            <ol>
+                <li>Input text is converted into tokens.</li>
+                <li>Tokens are converted into numerical embeddings.</li>
+                <li>Transformer layers process the tokens using self-attention.</li>
+                <li>The model predicts the next token based on context.</li>
+                <li>This process repeats to generate a complete response.</li>
+            </ol>
+
+            <h3>Pre-training vs Fine-tuning</h3>
+            <table>
+                <tr><th>Aspect</th><th>Pre-training</th><th>Fine-tuning</th></tr>
+                <tr><td>Objective</td><td>Next token prediction</td><td>Task-specific performance</td></tr>
+                <tr><td>Data</td><td>Large general dataset</td><td>Smaller labeled dataset</td></tr>
+                <tr><td>Cost</td><td>Very high</td><td>Relatively low</td></tr>
+                <tr><td>Use case</td><td>General language understanding</td><td>Domain-specific tasks</td></tr>
+            </table>
+
+            <div class="callout">
+                <span class="callout-title">Interview Tip</span>
+                Be ready to explain how transformers work. Know the difference between pre-training and fine-tuning.
+            </div>
+        </section>
+
+        <!-- 3. Transformer Architecture -->
+        <section id="transformer" class="section-card">
+            <h2 class="section-title">3. Transformer Architecture</h2>
+            <p>Introduced in "Attention Is All You Need" (Vaswani et al., 2017). It uses self-attention instead of recurrence or convolutions.</p>
+            
+            <h3>Why Transformer Introduced?</h3>
+            <ul>
+                <li>RNNs and LSTMs process data sequentially (slow, hard to parallelize).</li>
+                <li>Transformers use self-attention to look at all tokens in parallel, allowing better long-range dependency handling.</li>
+            </ul>
+
+            <h3>Main Components</h3>
+            <ul>
+                <li><strong>Input Embeddings:</strong> Convert tokens to vectors.</li>
+                <li><strong>Positional Encoding:</strong> Adds position information.</li>
+                <li><strong>Multi-Head Attention:</strong> Captures relationships between tokens.</li>
+                <li><strong>Feed Forward Network (FFN):</strong> Non-linear transformation.</li>
+                <li><strong>Add & Layer Norm:</strong> Improves training stability.</li>
+            </ul>
+
+            <h3>Mathematical Formulation</h3>
+            <pre><code>Attention(Q, K, V) = softmax( (Q * K^T) / sqrt(d_k) ) * V</code></pre>
+        </section>
+
+        <!-- 4. Tokens & Embeddings -->
+        <section id="tokens" class="section-card">
+            <h2 class="section-title">4. Tokens, Embeddings and Context Window</h2>
+            <h3>What are Tokens?</h3>
+            <p>Tokens are the smallest units of text that a model can understand. A token can be a word, part of a word, or even a single character.</p>
+            
+            <h3>What are Embeddings?</h3>
+            <p>Embeddings are dense numerical vectors that represent the meaning of tokens, sentences, or documents. Tokens with similar meaning have similar embeddings in high-dimensional space.</p>
+
+            <h3>What is Context Window?</h3>
+            <ul>
+                <li>Maximum number of tokens an LLM can consider at once (Input + Output).</li>
+                <li>If input exceeds the window, older tokens may be truncated or compressed.</li>
+                <li>Examples: GPT-4 (8K/32K), Claude 3 (200K), Gemini 1.5 (1M).</li>
+            </ul>
+        </section>
+
+        <!-- 5. RAG -->
+        <section id="rag" class="section-card">
+            <h2 class="section-title">5. How Does RAG Work?</h2>
+            <p><strong>RAG (Retrieval Augmented Generation)</strong> combines information retrieval with LLMs to generate more accurate, up-to-date, and domain-specific responses.</p>
+
+            <h3>High-Level Architecture</h3>
+            <div class="diagram">
+Indexing (Offline):
+Documents -> Text Splitter (Chunks) -> Embedding Model -> Vector Database
+
+Querying (Online):
+User Query -> Embedding Model -> Similarity Search -> Retrieve Relevant Context -> LLM -> Generated Response
+            </div>
+
+            <h3>Types of RAG</h3>
+            <ul>
+                <li><strong>Naive RAG:</strong> Basic retrieve -> read -> generate.</li>
+                <li><strong>Advanced RAG:</strong> Pre-retrieval (query routing, rewriting) and Post-retrieval (re-ranking, filtering).</li>
+                <li><strong>Hybrid RAG:</strong> Combines keyword search (BM25) + vector search.</li>
+                <li><strong>Graph RAG:</strong> Uses knowledge graphs for structured relationship retrieval.</li>
+            </ul>
+        </section>
+
+        <!-- 6. Fine-tuning vs Prompting vs RAG -->
+        <section id="fine-tuning" class="section-card">
+            <h2 class="section-title">6. Fine-Tuning vs. Prompt Engineering vs. RAG</h2>
+            <table>
+                <tr><th>Aspect</th><th>Fine-Tuning</th><th>Prompt Engineering</th><th>RAG</th></tr>
+                <tr><td>Model Training</td><td>Yes</td><td>No</td><td>No</td></tr>
+                <tr><td>External Data</td><td>Not required (in training)</td><td>Not used</td><td>Yes (retrieval)</td></tr>
+                <tr><td>Update Process</td><td>Retrain model</td><td>Change prompt</td><td>Update documents</td></tr>
+                <tr><td>Cost</td><td>High</td><td>Low</td><td>Moderate</td></tr>
+                <tr><td>Best for</td><td>Domain-specific tasks</td><td>General tasks with good prompts</td><td>Tasks needing latest/accurate info</td></tr>
+            </table>
+            <div class="callout">
+                <span class="callout-title">Key Takeaway</span>
+                Use Prompt Engineering first. Use RAG if you need external knowledge. Use Fine-tuning only if you need the model to learn a specific style or format.
+            </div>
+        </section>
+
+        <!-- 7. Types of LLMs -->
+        <section id="llm-types" class="section-card">
+            <h2 class="section-title">7. Types of Large Language Models</h2>
+            <h3>Open-Source vs Closed-Source</h3>
+            <table>
+                <tr><th>Aspect</th><th>Open-Source</th><th>Closed-Source</th></tr>
+                <tr><td>Model Weights</td><td>Publicly available</td><td>Not available</td></tr>
+                <tr><td>Cost</td><td>Free (compute cost only)</td><td>Paid (API usage)</td></tr>
+                <tr><td>Privacy</td><td>Full control (self-hosted)</td><td>Data goes to provider</td></tr>
+                <tr><td>Examples</td><td>Llama 3, Mistral, Gemma, Falcon</td><td>GPT-4, Claude 3, Gemini 1.5</td></tr>
+            </table>
+            <p><strong>Emerging Types:</strong> Multimodal LLMs (Text+Image), Small Language Models (SLMs like Phi-3), Domain-Specific LLMs (Medical/Legal).</p>
+        </section>
+
+        <!-- 8. PEFT -->
+        <section id="peft" class="section-card">
+            <h2 class="section-title">8. PEFT Methods (LoRA, QLoRA)</h2>
+            <p><strong>PEFT (Parameter-Efficient Fine-Tuning)</strong> trains only a small number of extra parameters instead of updating all model parameters. Reduces memory, time, and cost.</p>
+            
+            <h3>LoRA (Low-Rank Adaptation)</h3>
+            <p>Adds low-rank matrices to existing weight matrices. Original weights are frozen; only A and B matrices are trained.</p>
+            <pre><code>W' = W + ΔW = W + (B * A)</code></pre>
+            
+            <h3>QLoRA (Quantized LoRA)</h3>
+            <p>Combines 4-bit quantization with LoRA. The base model is loaded in 4-bit, and LoRA adapters are trained on top. Allows fine-tuning a 7B model on a single 16GB GPU.</p>
+        </section>
+
+        <!-- 9. AI Agents -->
+        <section id="agents" class="section-card">
+            <h2 class="section-title">9. What is an AI Agent?</h2>
+            <p>An AI Agent is an autonomous system that understands a goal, plans steps, uses tools, takes actions, and learns from results to complete tasks.</p>
+
+            <h3>Agent Architectures</h3>
+            <ul>
+                <li><strong>ReAct (Reason + Act):</strong> LLM Reasoning -> Action (Tool) -> Observation -> Repeat.</li>
+                <li><strong>Plan and Execute:</strong> Planner creates plan -> Executor runs steps -> Results.</li>
+            </ul>
+
+            <h3>Types of Agents</h3>
+            <ul>
+                <li><strong>Simple Reflex:</strong> Acts on current input (no memory).</li>
+                <li><strong>Model-Based:</strong> Maintains internal state.</li>
+                <li><strong>Goal-Based:</strong> Chooses actions to achieve a goal.</li>
+                <li><strong>Utility-Based:</strong> Optimizes for best outcome.</li>
+                <li><strong>Learning Agents:</strong> Improves from experience.</li>
+                <li><strong>Multi-Agent Systems:</strong> Multiple agents work together to solve a complex task.</li>
+            </ul>
+        </section>
+
+        <!-- 10. Evals -->
+        <section id="evals" class="section-card">
+            <h2 class="section-title">10. Evaluating Generated Responses</h2>
+            <p>Evaluation ensures responses are accurate, relevant, and safe. It helps compare models and improve prompts.</p>
+            
+            <h3>Key Dimensions</h3>
+            <ul>
+                <li><strong>Relevance:</strong> Does it answer the question?</li>
+                <li><strong>Accuracy:</strong> Factual correctness.</li>
+                <li><strong>Completeness:</strong> Covers all important points.</li>
+                <li><strong>Coherence:</strong> Logical and readable.</li>
+                <li><strong>Safety:</strong> No harmful or toxic content.</li>
+                <li><strong>Hallucination:</strong> Contains false information.</li>
+            </ul>
+
+            <h3>LLM-as-a-Judge</h3>
+            <p>Use a strong LLM (e.g., GPT-4) to evaluate the response. Provide clear evaluation criteria and ask it to output a structured JSON with scores and reasons.</p>
+            <div class="callout">
+                <span class="callout-title">Eval Metrics</span>
+                BLEU (n-gram overlap), ROUGE (recall-oriented), METEOR, BERTScore, Perplexity.
+            </div>
+        </section>
+
+        <!-- 11. Attention -->
+        <section id="attention" class="section-card">
+            <h2 class="section-title">11. Attention Mechanism</h2>
+            <p>Self-attention helps the model find relationships between tokens in the input sequence.</p>
+            <p>Each token is converted to <strong>Query (Q)</strong>, <strong>Key (K)</strong>, and <strong>Value (V)</strong> vectors.</p>
+            <ul>
+                <li><strong>Q:</strong> What we are looking for.</li>
+                <li><strong>K:</strong> What we are matching against.</li>
+                <li><strong>V:</strong> Actual information to retrieve.</li>
+            </ul>
+            <h3>Multi-Head Attention</h3>
+            <p>Instead of a single attention head, multiple heads are used in parallel to capture different types of relationships. Outputs from all heads are concatenated and passed through a linear layer.</p>
+        </section>
+
+        <!-- 12. Prompt Engineering -->
+        <section id="prompt-eng" class="section-card">
+            <h2 class="section-title">12. Prompt Engineering Techniques</h2>
+            <p>Designing instructions and providing the right context to guide an LLM towards useful, accurate, and relevant outputs.</p>
+            
+            <h3>Techniques</h3>
+            <ul>
+                <li><strong>Zero-shot:</strong> Only the task, no examples.</li>
+                <li><strong>Few-shot:</strong> Provide a few examples.</li>
+                <li><strong>Chain-of-Thought (CoT):</strong> Ask model to think step-by-step.</li>
+                <li><strong>Role Prompting:</strong> Assign a specific role (e.g., "You are an expert..." ).</li>
+                <li><strong>Structured Output:</strong> Ask for JSON, XML, or tables.</li>
+            </ul>
+            <div class="callout">
+                <span class="callout-title">Anatomy of a Good Prompt</span>
+                Role + Task + Context + Constraints + Output Format + Examples.
+            </div>
+        </section>
+
+        <!-- 13. Vector DBs -->
+        <section id="vector-db" class="section-card">
+            <h2 class="section-title">13. Information Retrieval & Vector Databases</h2>
+            <h3>Traditional vs Vector Search</h3>
+            <table>
+                <tr><th>Aspect</th><th>Traditional (Keyword)</th><th>Vector Search (Semantic)</th></tr>
+                <tr><td>Representation</td><td>Keywords (TF-IDF, BM25)</td><td>Dense vectors (embeddings)</td></tr>
+                <tr><td>Match Type</td><td>Lexical (exact word match)</td><td>Semantic (meaning based)</td></tr>
+                <tr><td>Best for</td><td>Exact keyword match</td><td>RAG, semantic understanding</td></tr>
+            </table>
+
+            <h3>Similarity Metrics</h3>
+            <ul>
+                <li><strong>Cosine Similarity:</strong> Angle between vectors (most common).</li>
+                <li><strong>Euclidean Distance:</strong> Straight-line distance.</li>
+                <li><strong>Dot Product:</strong> Used in some models.</li>
+            </ul>
+            <p><strong>Popular Vector DBs:</strong> Pinecone, FAISS, Weaviate, Chroma, Milvus, Qdrant.</p>
+        </section>
+
+        <!-- 14. Scalable RAG -->
+        <section id="scalable-rag" class="section-card">
+            <h2 class="section-title">14. Scalable RAG System Design</h2>
+            <h3>Chunking Strategies</h3>
+            <ul>
+                <li><strong>Fixed Size:</strong> Simple, but may break context.</li>
+                <li><strong>Recursive:</strong> Split by hierarchy (paragraphs -> sentences), better context.</li>
+                <li><strong>Semantic:</strong> Split when meaning changes, computationally expensive.</li>
+            </ul>
+
+            <h3>Deployment Architecture</h3>
+            <div class="diagram">
+Clients -> API Gateway -> Load Balancer -> RAG Services (FastAPI)
+                                           |-> Vector DB Cluster
+                                           |-> LLM API (or Self-hosted)
+                                           |-> Cache (Redis)
+            </div>
+            <p><strong>Scaling Strategies:</strong> Caching (Redis), horizontal scaling (Kubernetes), optimize retrieval (hybrid search), monitor latency and costs.</p>
+        </section>
+
+        <!-- 15. Tool Calling -->
+        <section id="tool-calling" class="section-card">
+            <h2 class="section-title">15. Tool & Function Calling</h2>
+            <p><strong>Tool Calling:</strong> Allows LLM to use external tools (APIs, databases) based on user query.</p>
+            <p><strong>Function Calling:</strong> Specific implementation of tool calling using structured JSON schema.</p>
+            
+            <h3>Workflow</h3>
+            <ol>
+                <li>User query + Function schema passed to LLM.</li>
+                <li>LLM decides to call a function and outputs JSON with arguments.</li>
+                <li>Application executes the function.</li>
+                <li>Result is passed back to LLM to generate the final response.</li>
+            </ol>
+            <p><strong>Frameworks:</strong> LangChain, LlamaIndex, OpenAI Function Calling, CrewAI, AutoGen.</p>
+        </section>
+
+        <!-- 16. LLMOps -->
+        <section id="llmops" class="section-card">
+            <h2 class="section-title">16. MLOps and LLMOps</h2>
+            <h3>MLOps vs LLMOps</h3>
+            <table>
+                <tr><th>Aspect</th><th>MLOps</th><th>LLMOps</th></tr>
+                <tr><td>Model Type</td><td>Traditional ML models</td><td>Large Language Models</td></tr>
+                <tr><td>Data</td><td>Structured</td><td>Unstructured (text, images)</td></tr>
+                <tr><td>Evaluation</td><td>Accuracy, Precision, Recall</td><td>Human eval, LLM-as-a-judge</td></tr>
+                <tr><td>Cost</td><td>Moderate</td><td>High (inference, token usage)</td></tr>
+            </table>
+            
+            <h3>LLMOps Key Components</h3>
+            <ul>
+                <li>Data Management (Ingestion, chunking, cleaning).</li>
+                <li>Prompt Management (Versioning, testing).</li>
+                <li>Evaluation (Automated and human).</li>
+                <li>Monitoring (Token usage, latency, hallucinations, drift).</li>
+            </ul>
+        </section>
+
+        <!-- 17. Multimodal -->
+        <section id="multimodal" class="section-card">
+            <h2 class="section-title">17. Multimodal Generative AI</h2>
+            <p>Can understand and process content across multiple modalities (text, image, audio, video).</p>
+            <h3>Architecture</h3>
+            <div class="diagram">
+Image/Text/Audio -> Encoders -> Modality Fusion (Cross-Attention) -> LLM Decoder -> Output
+            </div>
+            <p><strong>Use Cases:</strong> Image understanding, text-to-image, video summarization, multimodal chatbots.</p>
+            <p><strong>Popular Models:</strong> GPT-4V, Gemini 1.5, Claude 3 (Opus), LLaVA, DALL-E 3.</p>
+        </section>
+
+        <!-- 18. Security -->
+        <section id="security" class="section-card">
+            <h2 class="section-title">18. Security, Privacy, Hallucinations & Responsible AI</h2>
+            <h3>Common Security Threats</h3>
+            <ul>
+                <li><strong>Prompt Injection:</strong> Malicious input to manipulate model behavior.</li>
+                <li><strong>Data Leakage:</strong> Sensitive data exposed in output.</li>
+                <li><strong>Model Theft:</strong> Stealing weights or API access.</li>
+                <li><strong>Adversarial Attacks:</strong> Crafted inputs to generate incorrect output.</li>
+            </ul>
+
+            <h3>Types of Hallucinations</h3>
+            <ul>
+                <li><strong>Factual:</strong> Incorrect facts or fake information.</li>
+                <li><strong>Contextual:</strong> Irrelevant or off-topic response.</li>
+                <li><strong>Citation:</strong> Fake references.</li>
+            </ul>
+
+            <h3>Responsible AI Principles</h3>
+            <p>Fairness, Accountability, Transparency, Privacy, Safety, Reliability, Human-Centricity, Sustainability.</p>
+        </section>
+
+        <!-- 19. Final Revision -->
+        <section id="interview-qs" class="section-card">
+            <h2 class="section-title">19. Generative AI Interview Questions</h2>
+            
+            <h3>General Conceptual Questions</h3>
+            <ul>
+                <li>What is Generative AI and how does it work?</li>
+                <li>Difference between LLM and Generative AI?</li>
+                <li>What are tokens, embeddings, and context windows?</li>
+                <li>What is prompt engineering and why is it important?</li>
+                <li>What are AI Agents and how do they work?</li>
+                <li>How do you evaluate LLM applications in production?</li>
+            </ul>
+
+            <h3>Technical (Medium)</h3>
+            <ul>
+                <li>Explain self-attention mechanism with formulas.</li>
+                <li>How does multi-head attention work?</li>
+                <li>How does vector database work and why is it used in RAG?</li>
+                <li>Explain how to design a scalable RAG system.</li>
+                <li>How will you handle large documents for RAG?</li>
+            </ul>
+
+            <h3>Advanced (Hard)</h3>
+            <ul>
+                <li>How do you optimize retrieval quality in a RAG system?</li>
+                <li>How would you evaluate and reduce hallucinations?</li>
+                <li>Explain model quantization and its benefits.</li>
+                <li>How would you ensure security and prevent prompt injection?</li>
+                <li>How do you monitor and evaluate LLM applications in production?</li>
+            </ul>
+
+            <div class="callout">
+                <span class="callout-title">Final Checklist</span>
+                Revise all concepts. Understand key diagrams. Build at least 2 end-to-end projects (RAG or Agent). Review security, privacy, and ethical considerations. Prepare real-world examples.
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>
